@@ -1,0 +1,18 @@
+{
+  "name": "Proofread AI",
+  "short_name": "Proofread",
+  "description": "Paste a draft and get inline spelling, grammar, clarity, tone and word-choice fixes with explanations. Bring your own AI endpoint.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#1b1a17",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

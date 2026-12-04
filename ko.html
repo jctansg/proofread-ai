@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* Apply the saved theme before first paint to avoid a flash. */
+try {
+  var saved = JSON.parse(localStorage.getItem('proofread-ai') || 'null');
+  if (saved && saved.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<title>Proofread AI — AI 교정 도구</title>
+<meta name="description" content="초안을 붙여 넣으면 철자, 문법, 명확성, 어조, 단어 선택 수정과 설명을 인라인으로 제공합니다. 자체 OpenAI 호환 AI 엔드포인트를 사용하세요.">
+<meta name="keywords" content="AI proofreader, grammar checker, spell check, writing assistant, tone checker, BYOK AI">
+<meta name="author" content="AIKit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" id="themeColor" content="#f7f3ea">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://jctansg.github.io/proofread-ai/ko.html">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/proofread-ai/ko.html">
+<link rel="alternate" hreflang="zh" href="https://jctansg.github.io/proofread-ai/zh.html">
+<link rel="alternate" hreflang="hi" href="https://jctansg.github.io/proofread-ai/hi.html">
+<link rel="alternate" hreflang="es" href="https://jctansg.github.io/proofread-ai/es.html">
+<link rel="alternate" hreflang="fr" href="https://jctansg.github.io/proofread-ai/fr.html">
+<link rel="alternate" hreflang="id" href="https://jctansg.github.io/proofread-ai/id.html">
+<link rel="alternate" hreflang="pt" href="https://jctansg.github.io/proofread-ai/pt.html">
+<link rel="alternate" hreflang="ru" href="https://jctansg.github.io/proofread-ai/ru.html">
+<link rel="alternate" hreflang="ar" href="https://jctansg.github.io/proofread-ai/ar.html">
+<link rel="alternate" hreflang="ja" href="https://jctansg.github.io/proofread-ai/ja.html">
+<link rel="alternate" hreflang="ko" href="https://jctansg.github.io/proofread-ai/ko.html">
+<link rel="alternate" hreflang="vn" href="https://jctansg.github.io/proofread-ai/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/proofread-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/proofread-ai/ko.html">
+<meta property="og:title" content="Proofread AI — AI 교정 도구">
+<meta property="og:description" content="Inline spelling, grammar, clarity, tone and word-choice fixes, each with an explanation you can accept or dismiss.">
+<meta property="og:site_name" content="AIKit">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://jctansg.github.io/proofread-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Proofread AI — paste a draft and get inline spelling, grammar, clarity, tone and word-choice fixes with explanations.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proofread AI — AI 교정 도구">
+<meta name="twitter:description" content="Inline spelling, grammar, clarity, tone and word-choice fixes, each with an explanation you can accept or dismiss.">
+<meta name="twitter:image" content="https://jctansg.github.io/proofread-ai/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/proofread-ai/",
+  "inLanguage": "en",
+  "name": "Proofread AI",
+  "description": "Paste a draft and get inline spelling, grammar, clarity, tone and word-choice fixes with explanations. Bring your own OpenAI-compatible AI endpoint.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Inline spelling, grammar, clarity, tone and word-choice fixes",
+    "Each issue located in the text with an explanation",
+    "Accept or dismiss suggestions inline",
+    "Detected-tone report with spectrum and notes",
+    "Readability stats: words, sentences, reading time",
+    "Export to TXT, Markdown or Word document",
+    "On-device dictation with Whisper",
+    "Bring your own OpenAI-compatible AI endpoint",
+    "Private by default — drafts stay in this browser"
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='11'%20fill='%2315160f'/%3E%3Cpath%20d='M11%2026.5l1.6-5.2%2010-10a2.6%202.6%200%200%201%203.7%200l1.4%201.4a2.6%202.6%200%200%201%200%203.7l-10%2010z'%20fill='none'%20stroke='%235ac9a7'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header class="topbar">
+  <div class="bar">
+    <button class="brand" id="brandHome" type="button" title="Proofread AI" aria-label="Proofread AI">
+      <span class="sigil" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5 6 14.2 15.6 4.6a2.4 2.4 0 0 1 3.4 0l.4.4a2.4 2.4 0 0 1 0 3.4L9.8 18 4.5 19.5z"/><path d="M14 6.4l3.6 3.6"/></svg>
+      </span>
+      <span>
+        <span class="brandName">Proofread AI</span>
+      </span>
+    </button>
+    <div class="barRight">
+      <button class="statusPill" id="statusPill" type="button" title="Open AI settings" data-i18n-attr="title:status.openSettings">
+        <i></i><span id="statusText" data-i18n="status.noEndpoint">No endpoint</span>
+      </button>
+      <button class="btn primary connectBtn" id="connectBtn" type="button" hidden>
+        <svg class="connectIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span data-i18n="connect.btn">Connect your AI</span>
+      </button>
+      <div class="lang-select" id="langSelect">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="lang-full">English</span><span class="lang-code">EN</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" hidden>
+          <li role="option" data-value="index.html" data-full="English" data-code="EN" aria-selected="true">English</li>
+          <li role="option" data-value="zh.html" data-full="中文" data-code="ZH" aria-selected="false">中文</li>
+          <li role="option" data-value="hi.html" data-full="हिन्दी" data-code="HI" aria-selected="false">हिन्दी</li>
+          <li role="option" data-value="es.html" data-full="Español" data-code="ES" aria-selected="false">Español</li>
+          <li role="option" data-value="fr.html" data-full="Français" data-code="FR" aria-selected="false">Français</li>
+          <li role="option" data-value="id.html" data-full="Bahasa Indonesia" data-code="ID" aria-selected="false">Bahasa Indonesia</li>
+          <li role="option" data-value="pt.html" data-full="Português" data-code="PT" aria-selected="false">Português</li>
+          <li role="option" data-value="ru.html" data-full="Русский" data-code="RU" aria-selected="false">Русский</li>
+          <li role="option" data-value="ar.html" data-full="العربية" data-code="AR" aria-selected="false">العربية</li>
+          <li role="option" data-value="ja.html" data-full="日本語" data-code="JA" aria-selected="false">日本語</li>
+          <li role="option" data-value="ko.html" data-full="한국어" data-code="KO" aria-selected="false">한국어</li>
+          <li role="option" data-value="vn.html" data-full="Tiếng Việt" data-code="VN" aria-selected="false">Tiếng Việt</li>
+        </ul>
+      </div>
+      <button class="shareBtn" id="shareBtn" type="button" aria-label="Share" title="Share" data-i18n-attr="aria-label:nav.share;title:nav.share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="shareTxt" data-i18n="nav.share">Share</span>
+      </button>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle">
+        <svg class="iconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4L7 7M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="iconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" aria-label="AI settings" title="AI settings" data-i18n-attr="aria-label:settings.aria;title:settings.aria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page">
+    <div class="pageHead">
+      <div>
+        <h1 data-i18n-html="hero.h1">A second pair of eyes for every <em>draft.</em></h1>
+        <p class="lede" data-i18n="hero.lede">Paste your writing. Proofread marks what to fix directly in the text and explains the reasoning behind every change.</p>
+      </div>
+      <p class="legend" aria-label="Highlight colours" data-i18n-attr="aria-label:legend.aria">
+        <span><i class="dot g"></i><span data-i18n="legend.grammar">Grammar &amp; spelling</span></span>
+        <span><i class="dot c"></i><span data-i18n="legend.clarity">Clarity</span></span>
+        <span><i class="dot t"></i><span data-i18n="legend.tone">Tone</span></span>
+        <span><i class="dot w"></i><span data-i18n="legend.wordchoice">Word choice</span></span>
+      </p>
+    </div>
+
+    <div class="workspace">
+      <section class="card editorCard" id="editorCard" aria-label="Draft editor" data-i18n-attr="aria-label:editor.aria">
+        <div class="toolbar" id="toolbar">
+          <div class="toolGroup" role="toolbar" aria-label="Formatting" data-i18n-attr="aria-label:toolbar.aria">
+            <button class="toolBtn" type="button" data-cmd="bold" aria-pressed="false" title="Bold (Ctrl/Cmd+B)" aria-label="Bold" data-i18n-attr="title:tool.boldTitle;aria-label:tool.bold"><b>B</b></button>
+            <button class="toolBtn" type="button" data-cmd="italic" aria-pressed="false" title="Italic (Ctrl/Cmd+I)" aria-label="Italic" data-i18n-attr="title:tool.italicTitle;aria-label:tool.italic"><i>I</i></button>
+            <button class="toolBtn" type="button" data-cmd="underline" aria-pressed="false" title="Underline (Ctrl/Cmd+U)" aria-label="Underline" data-i18n-attr="title:tool.underlineTitle;aria-label:tool.underline"><u>U</u></button>
+            <span class="toolSep" aria-hidden="true"></span>
+            <button class="toolBtn" type="button" data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list" data-i18n-attr="title:tool.bulletsTitle;aria-label:tool.bullets">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.6" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="toolBtn" type="button" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list" data-i18n-attr="title:tool.numbersTitle;aria-label:tool.numbers">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 6.5h9.5M10.5 12h9.5M10.5 17.5h9.5"/><text x="1.8" y="9.4" font-size="7" font-weight="700" fill="currentColor" stroke="none">1</text><text x="1.8" y="14.9" font-size="7" font-weight="700" fill="currentColor" stroke="none">2</text><text x="1.8" y="20.4" font-size="7" font-weight="700" fill="currentColor" stroke="none">3</text></svg>
+            </button>
+            <button class="toolBtn" type="button" data-block="blockquote" title="Quote" aria-label="Quote" data-i18n-attr="title:tool.quoteTitle;aria-label:tool.quote">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C7 7.4 6 9.6 6 12v4h5v-5H8.4c.2-1.3.9-2.3 2.2-3.1zM18.5 6C16 7.4 15 9.6 15 12v4h5v-5h-2.6c.2-1.3.9-2.3 2.2-3.1z"/></svg>
+            </button>
+          </div>
+          <div class="toolMeta">
+            <details class="menu" id="exportMenu">
+              <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 17v2.5h16V17"/></svg>
+                <span data-i18n="export.label">Export</span>
+              </summary>
+              <div class="menuList">
+                <button type="button" data-export="txt"><span data-i18n="export.txt">Plain text</span> <span>.txt</span></button>
+                <button type="button" data-export="md"><span data-i18n="export.md">Markdown</span> <span>.md</span></button>
+                <button type="button" data-export="doc"><span data-i18n="export.doc">Word document</span> <span>.doc</span></button>
+              </div>
+            </details>
+            <button class="miniBtn" id="editBtn" type="button" hidden data-i18n="edit.text">Edit text</button>
+          </div>
+        </div>
+
+        <div class="edWrap">
+          <div id="editor" class="editor" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Your draft" data-i18n-attr="aria-label:editor.draftAria"></div>
+          <div class="placeholder show" id="editorPlaceholder" aria-hidden="true" data-i18n-html="placeholder.html"><b>Paste your draft here</b>Email, essay, cover letter, report — anything you want tightened up.</div>
+          <div class="scanOverlay" id="scanOverlay" hidden>
+            <div class="scanBox">
+              <p class="scanTitle" data-i18n="scan.title">Proofreading</p>
+              <p class="scanText" id="scanText" aria-live="polite" data-i18n="scan.step1">Reading your draft…</p>
+              <div class="scanBars" aria-hidden="true"><i></i><i></i><i></i></div>
+              <button class="miniBtn" id="scanStop" type="button" data-i18n="scan.stop">Stop</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="errNote" id="errNote" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4h.01"/></svg>
+          <span id="errText"></span>
+          <button type="button" id="errSettings" data-i18n="settings.aria">AI settings</button>
+        </div>
+
+        <div class="edFoot">
+          <span class="toneNote" id="toolbarMeta">0 words</span>
+          <div class="edFootActions">
+            <button class="btn ghost sm" id="clearBtn" type="button" data-i18n="clear.btn">Clear</button>
+            <button class="btn primary" id="analyzeBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.8 1.9-5.8 1.9L12 18.6 10.1 12.8 4.3 10.9 10.1 9z"/></svg>
+              <span data-i18n="analyze.btn">Proofread</span>
+              <span class="kbd">⌘↵</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="side">
+        <section class="card reportCard" id="reportCard" aria-label="Proofreading report" data-i18n-attr="aria-label:report.aria">
+          <div class="cardHead">
+            <h2 data-i18n="report.title">Report</h2>
+            <span class="badge" id="reportBadge" data-i18n="report.badge.none">Not analysed</span>
+          </div>
+
+          <div class="reportEmpty" id="reportEmpty">
+            <p data-i18n="report.empty">Nothing analysed yet. Proofread reads the whole draft, then marks the issues it finds so you can accept or dismiss each one.</p>
+            <div class="legendBlock">
+              <span><i class="g"></i><span data-i18n="legendBlock.grammar">Grammar &amp; spelling — wrong or missing words</span></span>
+              <span><i class="c"></i><span data-i18n="legendBlock.clarity">Clarity — wordy, vague or tangled phrasing</span></span>
+              <span><i class="t"></i><span data-i18n="legendBlock.tone">Tone — mismatched register or hedging</span></span>
+              <span><i class="w"></i><span data-i18n="legendBlock.wordchoice">Word choice — weak or imprecise vocabulary</span></span>
+            </div>
+          </div>
+
+          <div class="reportBody" id="reportBody" hidden>
+            <p class="summary" id="summaryText"></p>
+            <div class="toneBlock" id="toneBlock">
+              <div class="toneTop"><span class="lbl" data-i18n="report.toneLabel">Detected tone</span><b id="toneDetected">—</b></div>
+              <div class="meters" id="toneMeters"></div>
+              <p class="toneNotes" id="toneNotes"></p>
+            </div>
+            <div class="issueHead">
+              <h3><span data-i18n="report.issues">Issues</span> <b id="issueTotal">0</b></h3>
+              <div class="filters" id="filters" role="group" aria-label="Filter issues" data-i18n-attr="aria-label:report.filterAria"></div>
+            </div>
+            <div class="issueList" id="issueList"></div>
+            <div class="resolved" id="resolvedList" hidden></div>
+          </div>
+        </section>
+
+        <section class="card statsCard" aria-label="Readability" data-i18n-attr="aria-label:stats.aria">
+          <div class="cardHead">
+            <h2 data-i18n="stats.title">Readability</h2>
+            <span class="badge" id="docBadge" data-i18n="stats.docEmpty">Empty</span>
+          </div>
+          <div class="statGrid">
+            <div class="stat"><span class="statNum" id="wordCount">0</span><span class="statLbl" data-i18n="stats.wordsLbl">Words</span></div>
+            <div class="stat"><span class="statNum" id="readTime">0<small>min</small></span><span class="statLbl" data-i18n="stats.readingTime">Reading time</span></div>
+            <div class="stat"><span class="statNum" id="readScore">—</span><span class="statLbl" data-i18n="stats.flesch">Flesch score</span></div>
+          </div>
+          <div class="statsFoot">
+            <div class="meter" aria-hidden="true"><i id="readFill"></i></div>
+            <div class="meterFoot"><span id="readLabel" data-i18n="flesch.empty">Start writing to see your score</span><span data-i18n="stats.fleschEase">Flesch reading ease</span></div>
+            <div class="miniStats">
+              <span id="sentenceCount">0 sentences</span>
+              <span id="paraCount">0 paragraphs</span>
+              <span id="charCount">0 characters</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="footIcons">
+    <button class="footIcon" id="footShare" type="button" aria-label="Share" title="Share" data-i18n-attr="aria-label:nav.share;title:nav.share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+    <button class="footIcon" id="contactBtn" type="button" data-contact-open aria-label="Contact" title="Contact" data-i18n-attr="aria-label:contact.title;title:contact.title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    </button>
+    <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" aria-label="GitHub: jctansg" title="GitHub">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="pop" id="issuePop" hidden role="dialog" aria-modal="false" aria-labelledby="popCat">
+  <div class="popHead">
+    <span class="chip g" id="popCat" data-i18n="cat.grammar">Grammar</span>
+    <span class="sev" id="popSev">Medium</span>
+    <button class="popClose" id="popClose" type="button" aria-label="Close" data-i18n-attr="aria-label:ui.close">✕</button>
+  </div>
+  <p class="popDiff"><span class="popOrig" id="popOrig"></span><span class="popArrow" aria-hidden="true">→</span><span class="popSugg" id="popSugg"></span></p>
+  <p class="popWhy" id="popWhy"></p>
+  <div class="popActions">
+    <button class="btn primary sm" id="popAccept" type="button" data-i18n="pop.accept">Accept fix</button>
+    <button class="btn ghost sm" id="popReject" type="button" data-i18n="pop.dismiss">Dismiss</button>
+  </div>
+</div>
+
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBackdrop" data-close-settings></div>
+  <form class="sheetPanel" id="settingsForm" novalidate aria-labelledby="settingsTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="settingsTitle" data-i18n="settings.title">AI settings</h2>
+        <p data-i18n="settings.sub">Any OpenAI-compatible chat completions API: OpenAI, OpenRouter, Groq, LM Studio, Ollama, vLLM…</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-settings aria-label="Close settings" data-i18n-attr="aria-label:settings.close">✕</button>
+    </div>
+
+    <div class="field" style="margin-top:0">
+      <label for="cfgUrl"><span data-i18n="settings.url">Base URL</span> <span>https://…</span></label>
+      <input class="input" id="cfgUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+      <p class="hintLine"><span data-i18n="settings.endpoint">Resolved endpoint:</span> <code id="cfgResolved">—</code></p>
+    </div>
+
+    <div class="field">
+      <label for="cfgKey"><span data-i18n="settings.key">API key</span> <span data-i18n="settings.keyOpt">stored in this browser</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+        <button class="btn ghost sm" id="toggleKey" type="button" data-i18n="settings.show">Show</button>
+      </div>
+      <p class="hintLine" data-i18n="settings.keyHint">Leave blank for local servers that need no auth.</p>
+    </div>
+
+    <div class="field">
+      <label for="cfgModel"><span data-i18n="settings.model">Model</span> <span data-i18n="settings.modelOpt">exact id</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgModel" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+        <button class="btn ghost sm" id="fetchModels" type="button" data-i18n="settings.list">List</button>
+      </div>
+      <div class="modelChips" id="modelChips" hidden></div>
+    </div>
+
+    <div class="field">
+      <label for="cfgTemp"><span data-i18n="settings.temp">Temperature</span> <span id="cfgTempVal">0.2</span></label>
+      <input id="cfgTemp" type="range" min="0" max="1" step="0.1" value="0.2">
+    </div>
+
+    <div class="sheetFoot">
+      <button class="btn ghost sm" id="testConn" type="button" data-i18n="settings.test">Test connection</button>
+      <button class="btn primary" id="saveSettings" type="submit" data-i18n="settings.save">Save</button>
+      <p class="testResult" id="testResult"></p>
+    </div>
+    <p class="privacy" data-i18n-html="settings.privacy"><b>Private by default.</b> No backend, no analytics. Your key lives in this browser and is sent only to the endpoint you enter. Your draft is sent to that endpoint when you press Proofread.</p>
+  </form>
+</div>
+
+
+<!-- ============================ CONTACT ============================ -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <div class="sheetPanel contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="contactTitle" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.sub">Questions, feedback, or bug reports — we read every message.</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-contact aria-label="Close" data-i18n-attr="aria-label:ui.close">✕</button>
+    </div>
+    <form id="contactForm" novalidate>
+      <label class="cField"><span data-i18n="contact.name">Name</span>
+        <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+      </label>
+      <label class="cField"><span data-i18n="contact.email">Email</span>
+        <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+      </label>
+      <label class="cField"><span data-i18n="contact.message">Message</span>
+        <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+      <p class="cStatus" id="contactStatus" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="app.js" type="module"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
