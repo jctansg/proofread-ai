@@ -538,8 +538,9 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 .foot a:hover{color:var(--ink)}
 .foot svg{width:12px;height:12px;flex:none}
 
-.connectBtn{min-height:36px;padding:8px 12px;font-size:12.5px;border-radius:9px;gap:7px;flex:none}
-.connectBtn .connectIco{display:none;width:14px;height:14px;flex:none}
+.connectBtn{min-height:0;padding:6px 10px;font-size:12px;border-radius:9px;gap:7px;flex:none}
+.connectBtn .connectIco{display:inline-block;width:auto;height:14px;flex:none}
+.connectBtn .connectShort{display:none}
 .shareBtn{
   display:inline-flex;align-items:center;gap:6px;padding:8px 13px;min-height:36px;
   border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);
@@ -567,7 +568,6 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 @media (max-width: 700px){
   .shareBtn .shareTxt{display:none}
   .shareBtn{padding:6px 10px;min-height:34px}
-  .connectBtn .connectIco{display:inline-block}
 }
 
 /* ---------- responsive ---------- */
@@ -637,6 +637,10 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 .lang-menu li[aria-selected="true"]::after{content:'✓';font-size:11px}
 .lang-code{display:none}
 @media (max-width:560px){
+  .connectBtn .connectIco{display:inline-block}
+  .connectBtn .connectTxt{display:none}
+  .connectBtn .connectShort{display:inline}
+  .connectBtn{padding-left:10px;padding-right:10px;gap:2px}
   .lang-btn{height:36px;padding:0 26px 0 10px;font-size:11.5px;max-width:104px}
   .lang-btn .lang-full{display:none}
   .lang-btn .lang-code{display:inline}
