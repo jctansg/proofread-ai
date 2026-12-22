@@ -3,9 +3,9 @@
  * Cache-first for allow-listed CDN assets, network-first for same-origin
  * files (cache used as the offline fallback). User-configured AI API calls
  * and on-device model downloads are never intercepted or cached.
- * Cache name: proofread-ai-v1.
+ * Cache name: proofread-ai-v2.
  */
-const CACHE = 'proofread-ai-v1';
+const CACHE = 'proofread-ai-v2';
 
 const CDN_HOSTS = [
   'fonts.googleapis.com',

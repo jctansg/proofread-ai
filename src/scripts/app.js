@@ -7,7 +7,7 @@
  * are located in the DOM by exact phrase match and wrapped in <mark>.
  * ================================================================== */
 
-import { t, applyStaticI18n } from './i18n.js';
+import { t } from '../lib/i18n.js';
 
 
 const LS_KEY = 'proofread-ai';
@@ -1646,11 +1646,11 @@ function wireChrome(){
   const langItems = Array.from(langMenu.querySelectorAll('li'));
   const langFull = langBtn.querySelector('.lang-full');
   const langCode = langBtn.querySelector('.lang-code');
-  const curFile = location.pathname.split('/').pop() || 'index.html';
+  const curLang = document.documentElement.dataset.lang || 'en';
   /** Mark the current page's language in the menu and sync the button label. */
   const markLang = () => {
     langItems.forEach(li => {
-      const on = li.dataset.value === curFile;
+      const on = li.dataset.lang === curLang;
       li.setAttribute('aria-selected', on ? 'true' : 'false');
       if(on){ langFull.textContent = li.dataset.full; langCode.textContent = li.dataset.code; }
     });
@@ -1700,5 +1700,4 @@ function init(){
 
 /* Static i18n runs before init() so JS-rendered values (status pill,
  * stats, report) always win over the data-i18n fallbacks. */
-applyStaticI18n();
 init();
